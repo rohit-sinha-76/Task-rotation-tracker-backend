@@ -9,6 +9,11 @@ const app = express();
 app.use(express.json());
 app.use(cors());
 
+// Health check route
+app.get('/', (req, res) => {
+  res.send('✅ Task Rotation API is running!');
+});
+
 // Define what a User looks like
 const userSchema = new mongoose.Schema({
   name: { type: String, required: true },
